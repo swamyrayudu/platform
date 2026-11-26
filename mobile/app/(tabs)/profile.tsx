@@ -135,7 +135,7 @@ export default function Profile() {
       <View style={styles.googleAccount}><Ionicons name="checkmark-circle" size={14} color={colors.green}/><Text style={styles.googleLabel}>Connected with Google</Text></View>
     </View>
 
-    <ProfileSection title="Your subscription" icon="ribbon-outline" action={<Badge label={status} color={subscribed?colors.green:colors.muted}/>}>
+    <ProfileSection title={showsPlans?"Your subscription":"Your access"} icon="ribbon-outline" action={<Badge label={status} color={subscribed?colors.green:colors.muted}/>}>
       <Heading style={styles.planName}>{currentPlan?.name??playPlanName(user?.subscriptionPlan)??(user?.subscriptionPlan?'RSD Pro plan':showsPlans?'Start with RSD Pro':'Free plan')}</Heading>
       <View style={styles.subscriptionDetail}>
         <Ionicons name={expires?'calendar-outline':'sparkles-outline'} size={16} color={colors.gold}/>

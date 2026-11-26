@@ -24,6 +24,7 @@ const english: LegalDocument = {
   updated: 'Last updated 10 November 2026',
   intro: [
     'This explains what RSD Education collects about you, why, and what you can do about it. It covers the "RSD Education" Android app on Google Play, the RSD Education app downloaded from our website, and the website rsdeducation.vercel.app, all run by the RSD Education developer. It describes what the application actually stores, not what a policy template would say.',
+    'Payments: the Android apps currently take no payments and collect no payment details. The payment records described below come only from Pro bought on the website, or bought in the Android app before in-app buying was switched off.',
   ],
   sections: [
     {
@@ -39,7 +40,7 @@ const english: LegalDocument = {
         'App settings check: the apps ask our server whether buying is switched on in the app. This request carries no account or personal data.',
         'Device and session information: a device identifier (a random code the app creates, not your phone\'s hardware ID), your browser or app user agent, and the platform you signed in from. This is what lets you sign out of other devices.',
         'A hashed form of your IP address. We store a one-way hash, not the address itself — it is used for rate limiting and to spot suspicious sign-ins, and it cannot be turned back into your IP.',
-        'Website payment records: the plan, amount, coupon used, and the order and payment identifiers returned by Razorpay. These are records of a completed one-time purchase, not a stored payment method — there is no card on file, no UPI mandate and no standing instruction with us.',
+        'Website payment records (only if you buy Pro on the website): the plan, amount, coupon used, and the order and payment identifiers returned by Razorpay. These are records of a completed one-time purchase, not a stored payment method — there is no card on file, no UPI mandate and no standing instruction with us.',
         'Google Play purchase records, if you buy Pro in the Android app (only while buying is switched on in the app; while it is off, no new purchase records are created there): the pass, its status (for example pending, active, expired or refunded), its expiry date, and the purchase token and order identifier Google gives us, which we use to confirm the purchase with Google. To link a purchase to your account we give Google a random account code — never your name or email.',
       ],
     },
@@ -124,6 +125,7 @@ const telugu: LegalDocument = {
   updated: 'చివరిగా నవీకరించబడింది: 10 నవంబర్ 2026',
   intro: [
     'RSD Education మీ గురించి ఏమి సేకరిస్తుంది, ఎందుకు సేకరిస్తుంది, మరియు మీరు ఏమి చేయగలరు అనేది ఇక్కడ వివరించబడింది. ఇది గూగుల్ ప్లేలోని "RSD Education" ఆండ్రాయిడ్ యాప్, మా వెబ్‌సైట్ నుండి డౌన్‌లోడ్ చేసే RSD Education యాప్, మరియు rsdeducation.vercel.app వెబ్‌సైట్‌కు వర్తిస్తుంది — ఇవన్నీ RSD Education డెవలపర్ నడుపుతారు. ఇది ఒక నమూనా పత్రం కాదు — అప్లికేషన్ నిజంగా ఏమి నిల్వ చేస్తుందో అదే ఇక్కడ ఉంది.',
+    'చెల్లింపులు: ప్రస్తుతం ఆండ్రాయిడ్ యాప్‌లు ఎలాంటి చెల్లింపులు తీసుకోవు, చెల్లింపు వివరాలు సేకరించవు. కింద చెప్పిన చెల్లింపు రికార్డులు వెబ్‌సైట్‌లో కొన్న Pro నుండి, లేదా యాప్‌లో కొనుగోలు నిలిపివేయక ముందు యాప్‌లో కొన్న Pro నుండి మాత్రమే వస్తాయి.',
   ],
   sections: [
     {
@@ -139,7 +141,7 @@ const telugu: LegalDocument = {
         'యాప్ సెట్టింగ్ తనిఖీ: యాప్‌లో కొనుగోలు ఆన్‌లో ఉందో లేదో యాప్‌లు మా సర్వర్‌ను అడుగుతాయి. ఈ అభ్యర్థనలో ఖాతా లేదా వ్యక్తిగత సమాచారం ఉండదు.',
         'పరికరం మరియు సెషన్ సమాచారం: పరికర గుర్తింపు (యాప్ తయారుచేసే ఒక యాదృచ్ఛిక కోడ్ — మీ ఫోన్ హార్డ్‌వేర్ గుర్తింపు కాదు), బ్రౌజర్ లేదా యాప్ వివరాలు, మరియు మీరు సైన్ ఇన్ చేసిన ప్లాట్‌ఫామ్. ఇతర పరికరాల నుండి సైన్ అవుట్ చేయగలగడానికి ఇది అవసరం.',
         'మీ ఐపీ చిరునామా యొక్క హాష్ రూపం. మేము చిరునామాను కాక, ఒక వన్-వే హాష్‌ను మాత్రమే నిల్వ చేస్తాము — ఇది రేట్ లిమిటింగ్ మరియు అనుమానాస్పద సైన్ ఇన్‌లను గుర్తించడానికి వాడతాము; దాన్ని తిరిగి మీ ఐపీగా మార్చలేము.',
-        'వెబ్‌సైట్ చెల్లింపు రికార్డులు: ప్లాన్, మొత్తం, వాడిన కూపన్, మరియు Razorpay ఇచ్చిన ఆర్డర్ మరియు చెల్లింపు గుర్తింపులు. ఇవి పూర్తయిన ఒక్కసారి కొనుగోలు రికార్డులు మాత్రమే — మా వద్ద కార్డు సేవ్ చేయబడదు, యూపీఐ మాండేట్ ఉండదు, స్టాండింగ్ ఇన్‌స్ట్రక్షన్ ఉండదు.',
+        'వెబ్‌సైట్ చెల్లింపు రికార్డులు (వెబ్‌సైట్‌లో Pro కొంటేనే): ప్లాన్, మొత్తం, వాడిన కూపన్, మరియు Razorpay ఇచ్చిన ఆర్డర్ మరియు చెల్లింపు గుర్తింపులు. ఇవి పూర్తయిన ఒక్కసారి కొనుగోలు రికార్డులు మాత్రమే — మా వద్ద కార్డు సేవ్ చేయబడదు, యూపీఐ మాండేట్ ఉండదు, స్టాండింగ్ ఇన్‌స్ట్రక్షన్ ఉండదు.',
         'గూగుల్ ప్లే కొనుగోలు రికార్డులు (ఆండ్రాయిడ్ యాప్‌లో Pro కొంటే — యాప్‌లో కొనుగోలు ఆన్‌లో ఉన్నప్పుడు మాత్రమే; ఆఫ్‌లో ఉన్నప్పుడు అక్కడ కొత్త కొనుగోలు రికార్డులు ఏర్పడవు): పాస్, దాని స్థితి (ఉదా: పెండింగ్, యాక్టివ్, గడువు ముగిసింది లేదా రీఫండ్), గడువు తేదీ, మరియు గూగుల్ ఇచ్చే పర్చేస్ టోకెన్ మరియు ఆర్డర్ గుర్తింపు — కొనుగోలును గూగుల్‌తో నిర్ధారించడానికి వీటిని వాడతాము. కొనుగోలును మీ ఖాతాతో జత చేయడానికి గూగుల్‌కు ఒక యాదృచ్ఛిక ఖాతా కోడ్ మాత్రమే ఇస్తాము — మీ పేరు లేదా ఈమెయిల్ ఎప్పుడూ ఇవ్వము.',
       ],
     },
