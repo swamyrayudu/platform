@@ -19,7 +19,8 @@ const NEEDS_BUILD: [RegExp, string][] = [
 
 /** Play policy areas: payments, hidden content, legal text. A reviewed build only. */
 const NEEDS_REVIEW: [RegExp, string][] = [
-  [/^services\/(payment-service|payment-flow|play-billing-service|play-billing-flow|razorpay)\.ts$/, 'payments'],
+  [/^services\/(payment-service|payment-flow|play-billing-service|play-billing-flow|razorpay|app-features)\.ts$/, 'payments'],
+  [/^utils\/app-features\.ts$/, 'payments switch'],
   [/^components\/razorpay-plans\.tsx$/, 'payments'],
   [/^stubs\//, 'payments (keeps Razorpay out of the Play build)'],
   [/^metro\.config\.cjs$/, 'build config (keeps Razorpay out of the Play build)'],

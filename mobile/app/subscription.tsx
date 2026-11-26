@@ -5,12 +5,16 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Screen, Body } from '@/components/ui';
 import { WebPlans } from '@/components/razorpay-plans';
 import { planSource } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 import { PlaySubscriptionPlans } from '@/components/play-subscription-plans';
 import { useAuth } from '@/store/auth';
 import { colors } from '@/utils/theme';
 import { hasActiveSubscription, subscriptionDate } from '@/utils/subscription';
 
 export default function Subscription() {
+  // Payments switched off in admin: only the student's current access, no plans or prices.
+  const showsPlans=useShowsPlans();
+  if(!showsPlans)return <AccessStatus/>;
   // Direct APK: Razorpay (unchanged). Google Play build: Play Billing. Otherwise: status only.
   return planSource==='web'?<WebPlans/>:planSource==='google_play'?<PlaySubscriptionPlans/>:<AccessStatus/>;
 }

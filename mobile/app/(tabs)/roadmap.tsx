@@ -15,10 +15,11 @@ import { router } from 'expo-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Screen, Card, Body, Button, Loading, ErrorState, Stats, Heading } from '@/components/ui';
 import { ResumeMockBanner } from '@/components/resume-mock-banner';
+import { OfficialSources } from '@/components/official-sources';
 import { useAuth } from '@/store/auth';
 import { loadRoadmap } from '@/services/roadmap-offline';
 import { pdfDownloads } from '@/services/pdf-downloads';
-import { showsPlans } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 import { ApiError } from '@/services/api-client';
 import { hasActiveSubscription } from '@/utils/subscription';
 import { roadmapProgress, type RoadmapProgress } from '@/services/roadmap-progress';
@@ -71,6 +72,7 @@ function Segmented<T extends string>({items, value, onChange, small}: {items: {v
 }
 
 function StudyPlan({roadmap, medium}: {roadmap: Roadmap; medium: PlanMedium}) {
+  const showsPlans=useShowsPlans();
   const days = roadmap.days;
   const weeks = useMemo(() => weeksOf(days), [days]);
   const [today] = useState(() => dayStart(Date.now()));
@@ -241,19 +243,22 @@ const readNote = (note: RoadmapNote) =>
   router.push({pathname: '/pdf/[id]', params: {id: note.id, title: note.title, access: note.access, size: String(note.size_bytes)}});
 
 type NotesState = {state: 'locked' | 'saved' | 'saving' | 'download' | 'soon'; onPress: () => void};
-const NOTES_LABEL = {locked: showsPlans ? 'Unlock study notes' : 'Study notes · Pro', saved: 'Read study notes', saving: 'Downloading…', download: 'Download study notes', soon: 'Study notes · coming soon'} as const;
+const NOTES_LABEL = {locked: 'Unlock study notes', saved: 'Read study notes', saving: 'Downloading…', download: 'Download study notes', soon: 'Study notes · coming soon'} as const;
 const NOTES_ICON = {locked: 'lock-closed', saved: 'book', download: 'download-outline', soon: 'time-outline'} as const;
 
 /** The day's study notes: download once, then read in the app, offline too. */
 function NotesButton({notes, large}: {notes: NotesState; large?: boolean}) {
+  const showsPlans=useShowsPlans();
   const locked = notes.state === 'locked';
   const soon = notes.state === 'soon';
-  return <Pressable accessibilityRole="button" accessibilityLabel={NOTES_LABEL[notes.state]}
+  // Payments off: a locked note just says it is for Pro, with nothing to buy.
+  const label = locked && !showsPlans ? 'Study notes · Pro' : NOTES_LABEL[notes.state];
+  return <Pressable accessibilityRole="button" accessibilityLabel={label}
     disabled={soon || notes.state === 'saving' || (locked && !showsPlans)} onPress={notes.onPress}
     style={({pressed}) => [styles.notesButton, large && styles.notesButtonLarge, locked && styles.notesLocked, soon && styles.notesSoon, pressed && {opacity: .8}]}>
     {notes.state === 'saving' ? <ActivityIndicator size="small" color="#fff"/>
       : <Ionicons name={NOTES_ICON[notes.state]} size={large ? 20 : 18} color={locked ? colors.gold : soon ? colors.muted : '#fff'}/>}
-    <Text style={[styles.notesText, large && {fontSize: 16}, locked && {color: colors.gold}, soon && {color: colors.muted}]}>{NOTES_LABEL[notes.state]}</Text>
+    <Text style={[styles.notesText, large && {fontSize: 16}, locked && {color: colors.gold}, soon && {color: colors.muted}]}>{label}</Text>
     {notes.state === 'saved' ? <View style={styles.offlineTag}><Ionicons name="cloud-done-outline" size={12} color="#fff"/><Text style={styles.offlineText}>Offline</Text></View> : null}
   </Pressable>;
 }
@@ -352,6 +357,7 @@ function ExamPattern({roadmap, medium}: {roadmap: Roadmap; medium: PlanMedium}) 
       </View>)}
       <Text style={styles.muted}>Updated {updated}. Confirm in the official notification.</Text>
     </Card>
+    <OfficialSources/>
   </>;
 }
 

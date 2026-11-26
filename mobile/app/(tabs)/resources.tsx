@@ -17,7 +17,7 @@ import { BackHeader } from '@/components/back-header';
 import { useAuth } from '@/store/auth';
 import { resourcesService } from '@/services/learning-service';
 import { pdfDownloads, type DownloadedPdf } from '@/services/pdf-downloads';
-import { showsPlans } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 import { ApiError } from '@/services/api-client';
 import { hasActiveSubscription } from '@/utils/subscription';
 import { sizeText } from '@/utils/roadmap';
@@ -181,6 +181,7 @@ function FolderCard({folder, count, onOpen}: {folder: ResourceFolder; count: num
 
 /** One file: the same size everywhere — title in two lines at most, details in one. */
 function ResourceCard({resource, locked, saved, downloading, onDownload}: {resource: Resource; locked: boolean; saved: boolean; downloading: boolean; onDownload: () => void}) {
+  const showsPlans=useShowsPlans();
   const category = CATEGORIES.find(c => c.value === resource.category) ?? CATEGORIES[4];
   const details = [category.label, MEDIUM_LABEL[resource.medium], sizeText(resource.size_bytes)].join(' · ');
   return <View style={styles.card}>

@@ -63,7 +63,8 @@ const english: LegalDocument = {
         'Pro is a one-time payment for a fixed period, whether you buy it in the app or on the website. Nothing renews by itself: there is no subscription that charges you again, no auto-pay and no standing instruction on your card or UPI. You are only charged again if you deliberately buy more time. The price, the duration and what is included are shown before you pay.',
       ],
       items: [
-        'In the Android app from Google Play: you buy a Pro pass for 1 month, 3 months or 1 year through Google Play. It is charged once to your Google Play account, and Google shows the price before you confirm.',
+        'Buying in the Android apps can be switched off at times. While it is off, the apps show no plans or prices and nothing can be bought in them; Pro you already have keeps working in the apps and on the website.',
+        'In the Android app from Google Play, when buying is available there: you buy a Pro pass for 1 month, 3 months or 1 year through Google Play. It is charged once to your Google Play account, and Google shows the price before you confirm.',
         'On the website (and the Android app downloaded directly from our website): you buy a Pro plan through Razorpay.',
         'Because nothing renews, there is nothing to cancel. Access ends on its expiry date and you return to the free plan — no reminder, no action and no contact with us is needed.',
         'Buying again while Pro is active adds more time: in the app, Google adds the new pass to your Google Play time; on the website, the new days are added to your website time. A website plan and a Google Play pass are separate purchases — if you have both, you have Pro until the later of the two ends.',
@@ -158,7 +159,8 @@ const telugu: LegalDocument = {
         'యాప్‌లో కొన్నా, వెబ్‌సైట్‌లో కొన్నా — Pro అనేది నిర్ణీత కాలానికి ఒక్కసారి చేసే చెల్లింపు. ఏదీ వాటంతట అదే రెన్యూ కాదు: మళ్లీ డబ్బు కట్ చేసే సబ్‌స్క్రిప్షన్ లేదు, ఆటో-పే లేదు, మీ కార్డు లేదా యూపీఐపై స్టాండింగ్ ఇన్‌స్ట్రక్షన్ లేదు. మీరు స్వయంగా మరింత సమయం కొంటేనే మళ్లీ చెల్లింపు జరుగుతుంది. ధర, కాలవ్యవధి మరియు ఏమి ఉన్నాయో చెల్లించే ముందే చూపబడతాయి.',
       ],
       items: [
-        'గూగుల్ ప్లే నుండి తీసుకున్న ఆండ్రాయిడ్ యాప్‌లో: 1 నెల, 3 నెలలు లేదా 1 సంవత్సరం Pro పాస్‌ను గూగుల్ ప్లే ద్వారా కొంటారు. మీ గూగుల్ ప్లే ఖాతా నుండి ఒక్కసారి మాత్రమే చెల్లింపు జరుగుతుంది; మీరు నిర్ధారించే ముందే గూగుల్ ధర చూపిస్తుంది.',
+        'ఆండ్రాయిడ్ యాప్‌లలో కొనుగోలును కొన్నిసార్లు నిలిపివేయవచ్చు. నిలిపివేసినప్పుడు యాప్‌లలో ప్లాన్లు గానీ ధరలు గానీ కనిపించవు, ఏదీ కొనలేరు; ఇప్పటికే ఉన్న మీ Pro యాప్‌లలో మరియు వెబ్‌సైట్‌లో పనిచేస్తూనే ఉంటుంది.',
+        'గూగుల్ ప్లే నుండి తీసుకున్న ఆండ్రాయిడ్ యాప్‌లో, అక్కడ కొనుగోలు అందుబాటులో ఉన్నప్పుడు: 1 నెల, 3 నెలలు లేదా 1 సంవత్సరం Pro పాస్‌ను గూగుల్ ప్లే ద్వారా కొంటారు. మీ గూగుల్ ప్లే ఖాతా నుండి ఒక్కసారి మాత్రమే చెల్లింపు జరుగుతుంది; మీరు నిర్ధారించే ముందే గూగుల్ ధర చూపిస్తుంది.',
         'వెబ్‌సైట్‌లో (మరియు మా వెబ్‌సైట్ నుండి నేరుగా డౌన్‌లోడ్ చేసిన ఆండ్రాయిడ్ యాప్‌లో): Pro ప్లాన్‌ను Razorpay ద్వారా కొంటారు.',
         'ఏదీ రెన్యూ కానందున, రద్దు చేయాల్సింది ఏమీ లేదు. గడువు తేదీన ప్రవేశం ముగుస్తుంది, మీరు ఉచిత ప్లాన్‌కు తిరిగి వస్తారు — రిమైండర్ అవసరం లేదు, మీ వైపు చర్య అవసరం లేదు, మమ్మల్ని సంప్రదించనవసరం లేదు.',
         'Pro యాక్టివ్‌గా ఉండగా మళ్లీ కొంటే మరింత సమయం కలుస్తుంది: యాప్‌లో, కొత్త పాస్‌ను గూగుల్ మీ గూగుల్ ప్లే సమయానికి కలుపుతుంది; వెబ్‌సైట్‌లో, కొత్త రోజులు మీ వెబ్‌సైట్ సమయానికి కలుస్తాయి. వెబ్‌సైట్ ప్లాన్ మరియు గూగుల్ ప్లే పాస్ వేర్వేరు కొనుగోళ్లు — రెండూ ఉంటే, రెండింటిలో ఏది ఆలస్యంగా ముగుస్తుందో అప్పటి వరకు Pro ఉంటుంది.',

@@ -45,7 +45,7 @@ const ADMIN_NAV = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/users', label: 'Users', icon: Users },
   { href: '/admin/login-accounts', label: 'Login accounts', icon: KeyRound },
-  { href: '/admin/app-updates', label: 'App updates', icon: Smartphone },
+  { href: '/admin/app-updates', label: 'App settings', icon: Smartphone },
   { href: '/admin/payments', label: 'Payments', icon: CreditCard },
   { href: '/admin/question-bank', label: 'Question bank', icon: Database },
   { href: '/admin/mock-tests', label: 'Mock modules', icon: FileCheck2 },

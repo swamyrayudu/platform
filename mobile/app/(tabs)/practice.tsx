@@ -10,7 +10,7 @@ import { PracticeMediumTabs, PracticeSubjects, PracticeDataStatus } from '@/comp
 import { PracticeChoices } from '@/components/practice-choices';
 import { usePracticeFilters } from '@/hooks/use-practice-filters';
 import { practiceService } from '@/services/question-service';
-import { showsPlans } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 import { useAuth } from '@/store/auth';
 import { launchPractice } from '@/services/session-launch';
 import { colors } from '@/utils/theme';
@@ -44,6 +44,7 @@ function PracticeHeading({premium}:{premium:boolean}) {
 }
 /** Free accounts: no subject practice in the app, only what Pro unlocks. */
 function PracticeLocked() {
+  const showsPlans=useShowsPlans();
   return <Screen title="DSC Practice Zone" pageHeader={<PracticeHeading premium={false}/>}>
     <View style={[styles.panel,styles.locked]}>
       <View style={styles.lockIcon}><Ionicons name="lock-closed" size={26} color={colors.gold}/></View>
@@ -56,6 +57,7 @@ function PracticeLocked() {
   </Screen>;
 }
 function PracticeBuilder({params}:{params:PracticeParams}) {
+  const showsPlans=useShowsPlans();
   const {user}=useAuth();
   const requestedSubject=websitePracticeSubject(params.subject);
   const requestedTopic=(!params.subject||requestedSubject)?params.topic:undefined;

@@ -18,7 +18,7 @@ const directBuild = Constants.expoConfig?.extra?.distribution==='direct';
  * works on the website too (shared server-side entitlement).
  */
 export const planSource:'web'|'google_play'|null = directBuild?(canCheckout?'web':null):playBillingAvailable?'google_play':null;
-export const showsPlans = planSource!==null;
+// Whether to show payment UI also depends on the admin switch: use useShowsPlans() (services/app-features.ts).
 /** Plan names and the account's payment history: shared by every build. */
 export const paymentService = {
   plans:()=>api.request<{plans:Plan[]}>('/api/payments/plans'),

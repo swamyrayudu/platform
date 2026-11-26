@@ -8,11 +8,12 @@ import { usePreventRemove } from 'expo-router/react-navigation';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { Screen, Body, Button, ErrorState, Loading } from '@/components/ui';
 import { examService } from '@/services/exam-service';
-import { showsPlans } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 import { colors } from '@/utils/theme';
 import { pageLayout, practiceChoiceLayout } from '@/utils/layout';
 
 export default function MockInstructions() {
+  const showsPlans=useShowsPlans();
   const {id}=useLocalSearchParams<{id:string}>();
   const {width,height,fontScale}=useWindowDimensions();
   const insets=useSafeAreaInsets();

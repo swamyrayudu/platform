@@ -11,11 +11,12 @@ import { PracticeChoices } from '@/components/practice-choices';
 import { PracticeMediumTabs } from '@/components/practice-selectors';
 import { useAuth } from '@/store/auth';
 import { authService } from '@/services/auth-service';
-import { paymentService, planSource, showsPlans } from '@/services/payment-service';
+import { paymentService, planSource } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 import { playPlanName } from '@/services/play-billing-service';
 import { api } from '@/services/api-client';
 import { API_BASE_URL } from '@/utils/config';
-import { GOVERNMENT_DISCLAIMER } from '@/utils/legal';
+import { OfficialSources } from '@/components/official-sources';
 import { colors } from '@/utils/theme';
 import { hasActiveSubscription, subscriptionDate } from '@/utils/subscription';
 import type { EducationMedium, LearningGoal, PublicDevice } from '@/types/auth';
@@ -54,6 +55,7 @@ function loginDate(value:string) {
 }
 
 export default function Profile() {
+  const showsPlans=useShowsPlans();
   const {width,fontScale}=useWindowDimensions();
   const auth=useAuth();
   const user=auth.user;
@@ -139,8 +141,8 @@ export default function Profile() {
         <Ionicons name={expires?'calendar-outline':'sparkles-outline'} size={16} color={colors.gold}/>
         <Text style={styles.detailText}>{expires?(subscribed?'Valid until ':'Expiry date: ')+expires:subscribed?'Your Pro access is active.':showsPlans?'Unlock more practice and mock tests.':'You are on the free plan.'}</Text>
       </View>
-      {planSource==='web'&&subscribed?<Text style={styles.caption}>Renewal adds days to your remaining access.</Text>:null}
-      {planSource==='google_play'&&user?.subscriptionSource==='google_play'?<Text style={styles.caption}>Bought on Google Play. One-time payment, no auto-renewal.</Text>:null}
+      {showsPlans&&planSource==='web'&&subscribed?<Text style={styles.caption}>Renewal adds days to your remaining access.</Text>:null}
+      {showsPlans&&planSource==='google_play'&&user?.subscriptionSource==='google_play'?<Text style={styles.caption}>Bought on Google Play. One-time payment, no auto-renewal.</Text>:null}
       {showsPlans?<Button icon="card-outline" label={planSource==='google_play'?(subscribed?'Add more time':'View plans'):subscribed?'View plans & renew':'View plans & pay'} onPress={()=>router.push('/subscription')}/>:null}
     </ProfileSection>
 
@@ -208,7 +210,7 @@ export default function Profile() {
         <ProfileAction label="Privacy policy" icon="lock-closed-outline" link onPress={()=>void WebBrowser.openBrowserAsync(API_BASE_URL+'/privacy')}/>
         <ProfileAction label="Account deletion policy" icon="trash-bin-outline" link last onPress={()=>void WebBrowser.openBrowserAsync(API_BASE_URL+'/account-deletion')}/>
       </View>
-      <Text style={styles.caption}>{GOVERNMENT_DISCLAIMER}</Text>
+      <OfficialSources card={false}/>
     </ProfileSection>
 
     <ProfileSection title="Account" icon="person-outline">

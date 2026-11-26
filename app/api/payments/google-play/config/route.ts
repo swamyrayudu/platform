@@ -15,9 +15,11 @@ import { PLANS } from '@/lib/payments/plans'
 import { PLAY_PLANS } from '@/lib/payments/google-play/catalog'
 import { getPlayPackageName, getPlaySubscriptionId, isPlayBillingConfigured } from '@/lib/payments/google-play/config'
 import { ensurePlayAccountId } from '@/lib/payments/google-play/sync'
+import { isAppPaymentsEnabled } from '@/lib/app-payments-setting'
 
 export const GET = requireAuth(async (_request, _ctx, { user }) => {
-  if (!isPlayBillingConfigured()) {
+  // Payments switched off for the apps (/admin/app-updates): no purchase can start.
+  if (!isPlayBillingConfigured() || !(await isAppPaymentsEnabled())) {
     return NextResponse.json({ configured: false }, { status: 200 })
   }
 

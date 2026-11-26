@@ -5,9 +5,10 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import type { MockTestListItem } from '@/types/mock-tests';
 import { colors } from '@/utils/theme';
-import { showsPlans } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 
 export const MockPaperCard = memo(function MockPaperCard({test,premium}: {test:MockTestListItem;premium?:boolean}) {
+  const showsPlans=useShowsPlans();
   const completed = test.progress_status === 'completed';
   const ongoing = test.progress_status === 'in_progress';
   const proLocked=!test.is_free&&premium===false;

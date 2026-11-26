@@ -13,7 +13,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import { Loader2, RefreshCw, ShieldAlert, Smartphone } from 'lucide-react'
+import { CreditCard, Loader2, RefreshCw, ShieldAlert, Smartphone } from 'lucide-react'
 
 export default function AppUpdatesPage() {
   const [loading, setLoading] = useState(true)
@@ -21,16 +21,24 @@ export default function AppUpdatesPage() {
   const [error, setError] = useState<string | null>(null)
   const [minVersionCode, setMinVersionCode] = useState('0')
   const [flexible, setFlexible] = useState(true)
+  const [payments, setPayments] = useState<boolean | null>(null)
+  const [switching, setSwitching] = useState(false)
 
   const load = useCallback(async () => {
     setLoading(true)
     setError(null)
     try {
-      const res = await fetch('/api/admin/app-updates', { credentials: 'include' })
+      const [res, payRes] = await Promise.all([
+        fetch('/api/admin/app-updates', { credentials: 'include' }),
+        fetch('/api/admin/app-payments', { credentials: 'include' }),
+      ])
       const data = await res.json().catch(() => ({}))
+      const payData = await payRes.json().catch(() => ({}))
       if (!res.ok || !data.success) throw new Error(data.error || 'Could not load the update settings.')
+      if (!payRes.ok || !payData.success) throw new Error(payData.error || 'Could not load the payments setting.')
       setMinVersionCode(String(data.minVersionCode))
       setFlexible(data.flexible)
+      setPayments(payData.enabled)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load the update settings.')
     } finally {
@@ -63,15 +71,35 @@ export default function AppUpdatesPage() {
     }
   }
 
+  const togglePayments = async () => {
+    if (payments === null) return
+    const next = !payments
+    setSwitching(true)
+    try {
+      const res = await fetch('/api/admin/app-payments', {
+        method: 'PATCH', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: next }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.success) throw new Error(data.error || 'Could not save the payments setting.')
+      setPayments(next)
+      toast.success(next ? 'Payments are ON in the apps.' : 'Payments are OFF in the apps. Plans and prices are hidden.')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not save the payments setting.')
+    } finally {
+      setSwitching(false)
+    }
+  }
+
   const input = 'h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary/60 focus:outline-none'
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">App updates</h1>
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">App settings</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            How the Google Play app asks students to update. Changes reach phones within about a minute.
+            Payments and updates in the Android apps. Changes reach phones within about a minute. The website is not affected.
           </p>
         </div>
         <button onClick={() => void load()} disabled={loading}
@@ -81,6 +109,27 @@ export default function AppUpdatesPage() {
       </header>
 
       {error ? <p className="mb-4 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">{error}</p> : null}
+
+      <section className="mb-6 flex flex-wrap items-center gap-4 rounded-2xl border border-border/80 bg-card p-5 shadow-xs">
+        <div className="min-w-0 flex-1">
+          <h2 className="flex items-center gap-2 text-sm font-bold text-foreground">
+            <CreditCard className="h-4 w-4 text-primary" /> Payments in the app
+            <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${payments ? 'bg-emerald-600/15 text-emerald-700' : 'bg-muted text-muted-foreground'}`}>
+              {payments === null ? '…' : payments ? 'ON' : 'OFF'}
+            </span>
+          </h2>
+          <p className="mt-1 text-xs text-muted-foreground">
+            OFF: both Android apps hide every plan, price, &quot;Pro plans&quot; and &quot;Unlock&quot; button and the purchase screen, and
+            the server refuses purchases started from an app. Pro that students already have keeps working. The website
+            keeps selling Pro either way. ON: the apps show plans and sell Pro again (Google Play in the Play Store app).
+          </p>
+        </div>
+        <button type="button" role="switch" aria-checked={!!payments} aria-label="Payments in the app" disabled={payments === null || switching}
+          onClick={() => void togglePayments()}
+          className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 cursor-pointer ${payments ? 'bg-emerald-600' : 'bg-muted-foreground/30'}`}>
+          <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${payments ? 'translate-x-6' : 'translate-x-1'}`} />
+        </button>
+      </section>
 
       <form onSubmit={save} className="space-y-6">
         <section className="rounded-2xl border border-border/80 bg-card p-5 shadow-xs">

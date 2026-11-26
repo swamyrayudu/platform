@@ -5,9 +5,10 @@ import { useAuth } from '@/store/auth';
 import { colors } from '@/utils/theme';
 import { hasActiveSubscription } from '@/utils/subscription';
 import { BrandMark } from './brand-mark';
-import { showsPlans } from '@/services/payment-service';
+import { useShowsPlans } from '@/services/app-features';
 
 export function StudentHeader() {
+  const showsPlans=useShowsPlans();
   const {user}=useAuth();
   const subscribed=hasActiveSubscription(user);
   return <View style={styles.header}>

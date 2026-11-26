@@ -22,6 +22,7 @@ import { findCoupon } from '@/lib/payments/coupons'
 import { getRazorpay, getRazorpayKeyId, isRazorpayConfigured } from '@/lib/payments/razorpay'
 import { createPaymentOrder } from '@/lib/payments/db'
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { isAppPaymentsEnabled } from '@/lib/app-payments-setting'
 
 // ---- Price resolution -------------------------------------------
 
@@ -71,6 +72,11 @@ async function getEffectivePlan(planId: string): Promise<Plan> {
 
 export const POST = requireAuth(async (request, _ctx, { user, session }) => {
   if (!isRazorpayConfigured()) {
+    return NextResponse.json({ error: 'PAYMENTS_UNAVAILABLE' }, { status: 503 })
+  }
+  // The website APK also buys here. Payments switched off for the apps
+  // (/admin/app-updates) stop it; the website itself is never affected.
+  if (session.platform !== 'WEB' && !(await isAppPaymentsEnabled())) {
     return NextResponse.json({ error: 'PAYMENTS_UNAVAILABLE' }, { status: 503 })
   }
 
