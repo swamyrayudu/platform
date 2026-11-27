@@ -202,11 +202,11 @@ export default function AuthCard({ error, rateLimit, isSigningIn, gsiButtonRef, 
       {/* Terms */}
       <p className="mt-6 text-center text-[11px] leading-relaxed text-muted-foreground">
         By continuing, you agree to our{' '}
-        <Link href="/terms" className="text-foreground underline underline-offset-4">
+        <Link href="/website-terms" className="text-foreground underline underline-offset-4">
           Terms of Service
         </Link>{' '}
         and{' '}
-        <Link href="/privacy" className="text-foreground underline underline-offset-4">
+        <Link href="/website-privacy" className="text-foreground underline underline-offset-4">
           Privacy Policy
         </Link>
         .

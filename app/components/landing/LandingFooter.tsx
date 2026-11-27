@@ -30,10 +30,10 @@ export default function LandingFooter() {
           <Mail className="h-3.5 w-3.5" strokeWidth={1.8} />
           rsdeducationplatform@gmail.com
         </a>
-        <Link href="/privacy" className="transition-colors hover:text-foreground">
+        <Link href="/website-privacy" className="transition-colors hover:text-foreground">
           Privacy Policy
         </Link>
-        <Link href="/terms" className="transition-colors hover:text-foreground">
+        <Link href="/website-terms" className="transition-colors hover:text-foreground">
           Terms of Service
         </Link>
         <Link href="/account-deletion" className="transition-colors hover:text-foreground">

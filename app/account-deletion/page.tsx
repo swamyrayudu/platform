@@ -18,7 +18,7 @@
 // ============================================================
 
 import type { Metadata } from 'next'
-import LegalPage, { type LegalDocument } from '@/app/components/legal/LegalPage'
+import LegalPage, { WEBSITE_LINKS, type LegalDocument } from '@/app/components/legal/LegalPage'
 
 export const metadata: Metadata = {
   title: 'Account deletion — RSD Education',
@@ -147,5 +147,5 @@ const telugu: LegalDocument = {
 }
 
 export default function AccountDeletionPage() {
-  return <LegalPage english={english} telugu={telugu} />
+  return <LegalPage english={english} telugu={telugu} links={WEBSITE_LINKS} />
 }

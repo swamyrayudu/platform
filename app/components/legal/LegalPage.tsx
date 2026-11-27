@@ -35,12 +35,24 @@ export interface LegalDocument {
   sections: LegalSection[]
 }
 
+/** Where the footer's legal links point. */
+export interface LegalLinks {
+  privacy: string
+  terms: string
+  deletion: string
+}
+/** The app's policies (also the default): /privacy, /terms. */
+export const APP_LINKS: LegalLinks = { privacy: '/privacy', terms: '/terms', deletion: '/app-account-deletion' }
+/** The website's policies, which cover Pro bought on the website. */
+export const WEBSITE_LINKS: LegalLinks = { privacy: '/website-privacy', terms: '/website-terms', deletion: '/account-deletion' }
+
 interface LegalPageProps {
   english: LegalDocument
   telugu: LegalDocument
+  links?: LegalLinks
 }
 
-export default function LegalPage({ english, telugu }: LegalPageProps) {
+export default function LegalPage({ english, telugu, links = APP_LINKS }: LegalPageProps) {
   const [lang, setLang] = useState<'en' | 'te'>('en')
   const doc = lang === 'en' ? english : telugu
 
@@ -141,13 +153,13 @@ export default function LegalPage({ english, telugu }: LegalPageProps) {
             <Mail className="h-3.5 w-3.5" strokeWidth={1.8} />
             rsdeducationplatform@gmail.com
           </a>
-          <Link href="/privacy" className="text-muted-foreground transition hover:text-foreground">
+          <Link href={links.privacy} className="text-muted-foreground transition hover:text-foreground">
             Privacy Policy
           </Link>
-          <Link href="/terms" className="text-muted-foreground transition hover:text-foreground">
+          <Link href={links.terms} className="text-muted-foreground transition hover:text-foreground">
             Terms of Service
           </Link>
-          <Link href="/account-deletion" className="text-muted-foreground transition hover:text-foreground">
+          <Link href={links.deletion} className="text-muted-foreground transition hover:text-foreground">
             Account deletion
           </Link>
         </div>
