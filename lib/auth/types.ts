@@ -57,6 +57,8 @@ export interface DbUser {
   play_account_id?: string | null
   play_expires_at?: string | null
   play_plan?: string | null
+  /** Set per request for the free app (lib/auth/free-app-access.ts); never stored. */
+  free_app_access?: boolean
   role: UserRole
   learning_goals: LearningGoal[]
   education_medium: EducationMedium | null
@@ -195,11 +197,11 @@ export interface AuthContext {
 
 // ---- Shared premium rule (web + Google Play) ---------------------
 
-export type SubscriptionSource = 'web' | 'google_play'
+export type SubscriptionSource = 'web' | 'google_play' | 'free_app'
 
 /** Columns the premium rule reads. Partial rows from admin queries satisfy it too. */
 export type SubscriptionColumns = Pick<DbUser, 'account_type' | 'subscription_status' | 'subscription_expires_at'> &
-  Partial<Pick<DbUser, 'subscription_plan' | 'play_expires_at' | 'play_plan'>>
+  Partial<Pick<DbUser, 'subscription_plan' | 'play_expires_at' | 'play_plan' | 'free_app_access'>>
 
 export interface EffectiveSubscription {
   active: boolean
@@ -233,6 +235,10 @@ export function effectiveSubscription(user: SubscriptionColumns, now = Date.now(
   }
   if (webActive) {
     return { active: true, source: 'web', expiresAt: user.subscription_expires_at, plan: user.subscription_plan ?? null }
+  }
+  // The free app opens everything to everyone (lib/auth/free-app-access.ts).
+  if (user.free_app_access) {
+    return { active: true, source: 'free_app', expiresAt: null, plan: null }
   }
   return { active: false, source: null, expiresAt: user.subscription_expires_at, plan: user.subscription_plan ?? null }
 }

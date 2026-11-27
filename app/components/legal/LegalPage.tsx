@@ -60,13 +60,14 @@ export default function LegalPage({ english, telugu, links = APP_LINKS }: LegalP
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
 
-        <Link
+        {/* The app's pages (opened from the free app) do not link to the website home page, which shows pricing. */}
+        {links !== APP_LINKS && <Link
           href="/"
           className="inline-flex items-center gap-2 text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to rsdeducation
-        </Link>
+        </Link>}
 
         <div className="mt-6 flex items-center gap-2.5">
           <BrandLogo />

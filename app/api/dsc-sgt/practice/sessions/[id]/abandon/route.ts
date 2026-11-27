@@ -13,7 +13,7 @@
 // ============================================================
 
 import { NextResponse } from 'next/server'
-import { requireAuth } from '@/lib/auth/session'
+import { requireAuth, isUserPremium } from '@/lib/auth/session'
 import { abandonPracticeSession } from '@/lib/practice/db'
 
 export const POST = requireAuth(async (
@@ -23,7 +23,7 @@ export const POST = requireAuth(async (
 ) => {
   try {
     const { id } = await params
-    const abandoned = await abandonPracticeSession(id, user.id)
+    const abandoned = await abandonPracticeSession(id, user.id, { fullAccess: isUserPremium(user) })
 
     // Consistent with the other session routes: a session that is not the
     // caller's is indistinguishable from one that does not exist.

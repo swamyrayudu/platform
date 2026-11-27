@@ -331,7 +331,9 @@ export async function createPracticeSession(
  */
 export async function abandonPracticeSession(
   sessionId: string,
-  userId: string
+  userId: string,
+  /** The caller already has full access (for example the free app), so never burn the session. */
+  options: { fullAccess?: boolean } = {}
 ): Promise<boolean> {
   // Ownership first: this function COMPLETES a free user's one lifetime session
   // and HARD-DELETES a Pro user's. Previously it took only a session id, so
@@ -360,7 +362,7 @@ export async function abandonPracticeSession(
         .eq('id', userId)
         .single()
 
-      const isPro = isUserPremium(userRow)
+      const isPro = options.fullAccess || isUserPremium(userRow)
       if (!isPro) {
         // Free user: exiting/abandoning completes and finishes the free trial session!
         if (session) {

@@ -11,6 +11,7 @@ import { getUserById, findSessionById, updateSessionActivity, logSecurityEvent }
 import { getAccessTokenFromCookies } from './cookies'
 import { getHashedIp } from './ip'
 import { AuthError, handleAuthError } from './errors'
+import { isFreeAppRequest, withFreeAppAccess } from './free-app-access'
 import { effectiveSubscription, type AuthContext, type DbUser, type DbSession } from './types'
 
 // ---- Token extraction -------------------------------------------
@@ -100,7 +101,8 @@ async function validateSession(request: Request): Promise<AuthContext> {
   // Update last activity (non-blocking, fire-and-forget)
   updateSessionActivity(session.id).catch(() => {})
 
-  return { user, session }
+  // The free app has no Pro: every Pro check passes for its requests.
+  return { user: isFreeAppRequest(request, session) ? withFreeAppAccess(user) : user, session }
 }
 
 /**

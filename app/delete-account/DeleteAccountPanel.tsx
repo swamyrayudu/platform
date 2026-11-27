@@ -4,7 +4,11 @@
 // app/delete-account/DeleteAccountPanel.tsx
 // ============================================================
 // Signed in: confirm by typing DELETE, then DELETE /api/auth/account.
-// Signed out: sign in and come straight back here (/?next=/delete-account).
+// Two versions of the same page:
+//   website (/delete-account) — mentions Pro and purchase records, because the website sells Pro.
+//     Signed out: sign in on the home page and come straight back (/?next=/delete-account).
+//   app (/app-delete-account) — for the free Android app, which sells nothing: no payment text,
+//     and no link to the website home page (it shows pricing). Signed out: delete in the app or by email.
 // ============================================================
 
 import React, { useState } from 'react'
@@ -16,7 +20,16 @@ import { clearActiveExam } from '@/lib/active-exam'
 
 const SUPPORT_EMAIL = 'rsdeducationplatform@gmail.com'
 
-export default function DeleteAccountPanel() {
+const VARIANTS = {
+  website: { policy: '/account-deletion', back: '/', backLabel: 'Back to rsdeducation' },
+  app: { policy: '/app-account-deletion', back: '/app-account-deletion', backLabel: 'Back to account deletion' },
+} as const
+
+export type DeleteAccountVariant = keyof typeof VARIANTS
+
+export default function DeleteAccountPanel({ variant = 'website' }: { variant?: DeleteAccountVariant }) {
+  const page = VARIANTS[variant]
+  const isApp = variant === 'app'
   const { user, loading, refreshUser } = useAuth()
   const [confirmText, setConfirmText] = useState('')
   const [deleting, setDeleting] = useState(false)
@@ -49,11 +62,11 @@ export default function DeleteAccountPanel() {
     <main className="min-h-screen bg-background text-foreground">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         <Link
-          href="/"
+          href={page.back}
           className="inline-flex items-center gap-2 text-[13px] font-medium text-muted-foreground transition hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to rsdeducation
+          {page.backLabel}
         </Link>
 
         <div className="mt-6 flex items-center gap-2.5">
@@ -71,9 +84,9 @@ export default function DeleteAccountPanel() {
             <li>Your mock test attempts, results and leaderboard entries.</li>
             <li>Tests you created in My Tests, with their questions and results.</li>
             <li>Your question reports, sign-in sessions and devices.</li>
-            <li>Any remaining Pro access on the account.</li>
+            {!isApp && <li>Any remaining Pro access on the account.</li>}
           </ul>
-          <div className="rounded-2xl border border-border bg-card p-4 text-sm leading-relaxed">
+          {!isApp && <div className="rounded-2xl border border-border bg-card p-4 text-sm leading-relaxed">
             <p className="font-semibold text-foreground">Bought Pro on Google Play?</p>
             <p className="mt-1 text-muted-foreground">
               It is a one-time pass and does not renew, so there is nothing to cancel and you will not
@@ -82,21 +95,28 @@ export default function DeleteAccountPanel() {
             <p className="mt-2 text-[13px] text-muted-foreground">
               గూగుల్ ప్లేలో కొన్న Pro రెన్యూ కాదు — రద్దు చేయాల్సింది ఏమీ లేదు. ఖాతా తొలగిస్తే మిగిలిన సమయం ముగుస్తుంది.
             </p>
-          </div>
+          </div>}
           <h2 className="pt-3 text-base font-bold sm:text-lg">What is kept</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            For accounting, we keep the Razorpay payment reference and date of any website purchase,
-            no longer linked to you. Razorpay keeps its own record of the payment under its policy.
-            Google Play purchase records are deleted with your account; Google keeps its own
-            record of the purchase.
-          </p>
+          {isApp ? (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Deleted data may stay in our database backups for up to 30 days, until those backups are
+              overwritten.
+            </p>
+          ) : (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              For accounting, we keep the Razorpay payment reference and date of any website purchase,
+              no longer linked to you. Razorpay keeps its own record of the payment under its policy.
+              Google Play purchase records are deleted with your account; Google keeps its own
+              record of the purchase.
+            </p>
+          )}
           <p className="text-sm leading-relaxed text-muted-foreground">
             Deletion happens immediately and cannot be undone. Signing in again with the same Google
             account later starts a new, empty account.
           </p>
           <p className="text-sm leading-relaxed text-muted-foreground">
             Full details, including email requests and how long anything is kept:{' '}
-            <Link href="/account-deletion" className="font-medium text-foreground underline underline-offset-4">
+            <Link href={page.policy} className="font-medium text-foreground underline underline-offset-4">
               Account deletion policy
             </Link>
             .
@@ -149,6 +169,12 @@ export default function DeleteAccountPanel() {
               </div>
               {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
             </div>
+          ) : isApp ? (
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              You are not signed in on this browser. Delete your account in the app under{' '}
+              <strong className="text-foreground">Profile → Account → Delete account</strong>, or email us
+              as shown below and we will delete it for you.
+            </p>
           ) : (
             <div className="mt-3 space-y-3">
               <p className="text-sm text-muted-foreground">
